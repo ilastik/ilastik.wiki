@@ -6,3 +6,4 @@ This page is meant to be a rough collection of potential project ideas. Polished
 * opengl based viewer in volumina
 * reasonable output to other packages
 * computing in the rectangular selected roi, multiscale views
+* superpixels?
