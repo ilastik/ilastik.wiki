@@ -1,1 +1,1 @@
-Welcome to the applet-workflows wiki!
+Welcome to the ilastik wiki!
