@@ -9,3 +9,5 @@ This page is meant to be a rough collection of potential project ideas. Polished
 * superpixels?
 * a nice 2d/3d object browser not only in carving
 * proof-reading of segmentations (forcing the values to be what the user sets them and adding to the training set)
+* Automatic GUI creation from a top-level operator definition
+* Better (interactive?) lazyflow graph visualization
