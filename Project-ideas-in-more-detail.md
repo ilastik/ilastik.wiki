@@ -5,4 +5,8 @@
 * rectagular roi/multiscale views:
  The first part of the project would be concerned with giving the users a possibility to specify a region of interest other than the current field of view. With the tools provided by PyQt this shouldn't take too long. The second part is a fundamental change to the volumina viewer used in ilastik to enable it to compute image pyramids (mipmaps) and operate on them. 
 **Mentors**: Thorben, Stuart
+* 2d/3d object browser not only in carving:
+  Although ilastik can segment and classify objects, there is no way to display them in 3D except in the carving workflow. We need a way to view selected objects, all objects or all objects with the same label, in the whole dataset or limited to a region of interest. A double click in the 3D display should center the slice views on this position.
+**Mentors**: Thorben, Stuart, Carsten
+
 
