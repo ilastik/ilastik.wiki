@@ -8,5 +8,8 @@
 * 2d/3d object browser not only in carving:
   Although ilastik can segment and classify objects, there is no way to display them in 3D except in the carving workflow. We need a way to view selected objects, all objects or all objects with the same label, in the whole dataset or limited to a region of interest. A double click in the 3D display should center the slice views on this position.
 **Mentors**: Thorben, Stuart, Carsten
+* Proof-reading of the results:
+  No automated segmentation algorithm is perfect. To compensate for this, ilastik has to be able to incorporate user corrections to its results. For classification, this would mean hard assignment of the pixels/objects to the corrected label and possibly adding them to the training set. 
+**Mentors**: Stuart, Anna
 
 
