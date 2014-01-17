@@ -4,3 +4,7 @@ The idea of this project is to improve the display performance by reimplementing
 
 **TODO:** 
 * create a dummy project that displays a public small volume in volumina, without vigra dependencies
+* implement different image transformations as OpenGL Shader
+* asynchronous tiled viewport updates
+* blending of layers
+* level of detail - zooming support (optional)
