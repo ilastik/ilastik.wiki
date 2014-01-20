@@ -8,3 +8,4 @@ The idea of this project is to improve the display performance by reimplementing
 * asynchronous tiled viewport updates
 * blending of layers
 * level of detail - zooming support (optional)
+* arbitrary slicing: we usually look at slices of the volume along the x,y and z axes - but we want to be able to rotate the camera and see slices in arbitrary directions, which needs specialized data loading
