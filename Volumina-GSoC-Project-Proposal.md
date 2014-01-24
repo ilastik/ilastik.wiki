@@ -3,7 +3,7 @@
 At the moment Volumina uses a background layer [QGraphicsView](http://qt-project.org/doc/qt-4.8/qgraphicsview.html) to draw images to the screen after manually blending together data from different sources. Instead of doing some post-processing and the blending in Python using numpy, we would prefer to make use of the graphics card. 
 The content of each layer in each tile is computed on demand asynchronously by the computational backend [lazyflow](https://github.com/Ilastik/lazyflow). In Volumina each tile keeps track of progress and indicates whether the currently displayed content is up to date. This needs to be taken care of when reimplementing the display component.
 
-![Volumina Screenshot](https://www.dropbox.com/s/xsmp9fv7l8s85ar/volumina.jpg)
+![Volumina Screenshot](https://dl.dropboxusercontent.com/u/10982177/volumina.png)
 
 The idea of this project is to improve the display performance by reimplementing the tiled image display component in PyOpenGL. We intend to make the faster Volumina available via PyPI.
 
