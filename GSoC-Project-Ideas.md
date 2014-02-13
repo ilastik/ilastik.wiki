@@ -1,3 +1,5 @@
+# volumina projects
+
 ## Use OpenGL for blending layers in Volumina
 
 [Volumina](https://github.com/Ilastik/volumina) is a slicing viewer for large 3D/4D datasets, written in Python. Huge volumetric datasets (terrabytes of data) are becoming increasingly common in many sciences. Volumina allows to display and navigate through slicing views of this data, which resides on the hard disk but is too large for main memory. The current implementation can stream tiles from hdf5 files using h5py, processes the slices using numpy transformations, and displays them as grayscale or color-mapped data layers in a PyQt widget.
@@ -22,6 +24,25 @@ The idea of this project is to improve the display performance by reimplementing
 
 **Contact:** [ilastik-devel@ilastik.org](mailto:ilastik-devel@ilastik.org)
 
+
+## Multiscale views based on pyramids
+
+
+
+  * We should not re-invent the wheel here: For example, [ImageJ2](http://developer.imagej.net/) already defines an HDF5 document layout for pyramids, and we might be able to use this design in ilastik as well.
+  * Since [VIGRA](http://ukoethe.github.io/vigra/) already provides 2-dimensional pyramids, it may be natural to generalize them to higher dimensions instead of starting from scratch.
+
+The task is to change volumina to enable it to compute image pyramids (mipmaps) and operate on them. 
+
+**Mentors**: Thorben Kröger, Stuart Berg
+
+## 2d/3d object browser not only in carving:
+  Although ilastik can segment and classify objects, there is no way to display them in 3D except in the carving workflow. We need a way to view selected objects, all objects or all objects with the same label, in the whole dataset or limited to a region of interest. A double click in the 3D display should center the slice views on this position.
+
+**Mentors**: Thorben Kröger, Stuart Berg, Carsten Haubold
+
+# ilastik projects
+
 ## User Experience Improvements in ilastik
 
 [ilastik](http://ilastik.github.io/index10.html) aims to enable non-experts to
@@ -37,8 +58,11 @@ The following  would make
 valuable improvements to the user experience of ilastik. (These can be divided
 into different GSoC projects.):
 
+* Currently, object classification of ilastik only returns labels assigned to objects. Many users are requesting more: volumetric measurements of objects, simple statistics, export of meshes. 
+* Navigate to frames with labels
 * ...
-* ...
+* Workflow graph viewer / editor
+* 
 
 
 
@@ -57,27 +81,7 @@ into different GSoC projects.):
 
 **Mentors**: Ullrich Köthe, Thorben Kröger, Anna Kreshuk
 
-## rectangular roi/multiscale views:
- The first part of the project would be concerned with giving the users a possibility to specify a region of interest other than the current field of view. With the tools provided by PyQt this shouldn't take too long. The second part is a fundamental change to the volumina viewer used in ilastik to enable it to compute image pyramids (mipmaps) and operate on them. 
-
-**Mentors**: Thorben Kröger, Stuart Berg
-
- Remarks regarding pyramids:
-  * We should not re-invent the wheel here: For example, [ImageJ2](http://developer.imagej.net/) already defines an HDF5 document layout for pyramids, and we might be able to use this design in ilastik as well.
-  * Since [VIGRA](http://ukoethe.github.io/vigra/) already provides 2-dimensional pyramids, it may be natural to generalize them to higher dimensions instead of starting from scratch.
-
-## 2d/3d object browser not only in carving:
-  Although ilastik can segment and classify objects, there is no way to display them in 3D except in the carving workflow. We need a way to view selected objects, all objects or all objects with the same label, in the whole dataset or limited to a region of interest. A double click in the 3D display should center the slice views on this position.
-
-**Mentors**: Thorben Kröger, Stuart Berg, Carsten Haubold
-
 ## Proof-reading of the results:
   No automated segmentation algorithm is perfect. To compensate for this, ilastik has to be able to incorporate user corrections to its results. For classification, this would mean hard assignment of the pixels/objects to the corrected label and possibly adding them to the training set. 
 
 **Mentors**: Stuart Berg, Anna Kreshuk
-
-## Better output:
-  Currently, object classification of ilastik only returns labels assigned to objects. Many users are requesting more: volumetric measurements of objects, simple statistics, export of meshes. 
-
-**Mentors**: Anna Kreshuk, Stuart Berg, Chong Zhang 
-
