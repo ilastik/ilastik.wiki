@@ -60,18 +60,16 @@ into different GSoC projects.):
 
 * Currently, object classification of ilastik only returns labels assigned to objects. Many users are requesting more: volumetric measurements of objects, simple statistics, export of meshes. 
 * Navigate to frames with labels
-* ...
+* Import labels from other tools
 * Workflow graph viewer / editor
-* 
-
-
+* Export and allow batch processing for intermediate results
+* Variable importance for classification features
+* Overview of prediction results as a histogram of classes over time or over the stack
+* Feature groupings for easier navigation and selection
 
 **Required Skills:** familiarity with PyQt
 
 **Mentors:** Anna Kreshuk, Stuart Berg, Burcin Erocal
-
-
-
 
 
 ## lazy connected components:
