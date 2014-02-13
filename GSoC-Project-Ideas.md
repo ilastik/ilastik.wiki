@@ -78,8 +78,3 @@ into different GSoC projects.):
 **Additional skills**: C++ 
 
 **Mentors**: Ullrich Köthe, Thorben Kröger, Anna Kreshuk
-
-## Proof-reading of the results:
-  No automated segmentation algorithm is perfect. To compensate for this, ilastik has to be able to incorporate user corrections to its results. For classification, this would mean hard assignment of the pixels/objects to the corrected label and possibly adding them to the training set. 
-
-**Mentors**: Stuart Berg, Anna Kreshuk
