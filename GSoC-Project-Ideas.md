@@ -1,15 +1,15 @@
 # volumina projects
 
-## Use OpenGL for blending layers in Volumina
+## Use OpenGL for blending layers in volumina
 
-[Volumina](https://github.com/Ilastik/volumina) is a slicing viewer for large 3D/4D datasets, written in Python. Huge volumetric datasets (sometimes terabytes of data) are becoming increasingly common in many sciences. Volumina allows to display and navigate through slicing views of this data, which resides on the hard disk but is too large for main memory. The current implementation can stream tiles from hdf5 files using h5py, processes the slices using numpy transformations, and displays them as grayscale or color-mapped data layers in a PyQt widget.
+[volumina](https://github.com/ilastik/volumina) is a slicing viewer for large 3D/4D datasets, written in Python. Huge volumetric datasets (sometimes terabytes of data) are becoming increasingly common in many sciences. volumina allows to display and navigate through slicing views of this data, which resides on the hard disk but is too large for main memory. The current implementation can stream tiles from hdf5 files using h5py, processes the slices using numpy transformations, and displays them as grayscale or color-mapped data layers in a PyQt widget.
 
-At the moment Volumina uses a background layer [QGraphicsView](http://qt-project.org/doc/qt-4.8/qgraphicsview.html) to draw images to the screen after manually blending together data from different sources. Instead of doing some post-processing and the blending in Python using numpy, we would prefer to make use of the graphics card. 
-The content of each layer in each tile is computed on demand asynchronously by the computational backend [lazyflow](https://github.com/Ilastik/lazyflow). In Volumina each tile keeps track of progress and indicates whether the currently displayed content is up to date. This needs to be taken care of when reimplementing the display component.
+At the moment volumina uses a background layer [QGraphicsView](http://qt-project.org/doc/qt-4.8/qgraphicsview.html) to draw images to the screen after manually blending together data from different sources. Instead of doing some post-processing and the blending in Python using numpy, we would prefer to make use of the graphics card. 
+The content of each layer in each tile is computed on demand asynchronously by the computational backend [lazyflow](https://github.com/Ilastik/lazyflow). In volumina each tile keeps track of progress and indicates whether the currently displayed content is up to date. This needs to be taken care of when reimplementing the display component.
 
-![Volumina Screenshot](https://dl.dropboxusercontent.com/u/10982177/volumina.png)
+![volumina Screenshot](https://dl.dropboxusercontent.com/u/10982177/volumina.png)
 
-The idea of this project is to improve the display performance by reimplementing the tiled image display component in PyOpenGL. We intend to make the faster Volumina available via PyPI.
+The idea of this project is to improve the display performance by reimplementing the tiled image display component in PyOpenGL. We intend to make the faster volumina available via PyPI.
 
 **Additional Project Ideas**
 * level of detail - zooming support (optional)
@@ -23,7 +23,7 @@ The idea of this project is to improve the display performance by reimplementing
 
 
 ## Multiscale views based on pyramids
-Currently, when a user navigates through a 3D volume, our [volumina](https://github.com/Ilastik/volumina) viewer always displays images in full resolution. This is sometimes not necessary, e.g. when moving through the volume along an axis where each slice is only displayed for a short time, or when zooming out. Our processing steps are designed to work on full resolution data at the moment, but the display pipeline can be overhauled to allow for multiscale image pyramids (2D/3D). Volumina should automatically compute the image pyramids, cache them, and use them for displaying. The viewer can then improve the displayed quality progressively if needed, by choosing higher quality pyramid levels (e.g. if the user stopped moving through the volume, or is zooming in).
+Currently, when a user navigates through a 3D volume, our [volumina](https://github.com/ilastik/volumina) viewer always displays images in full resolution. This is sometimes not necessary, e.g. when moving through the volume along an axis where each slice is only displayed for a short time, or when zooming out. Our processing steps are designed to work on full resolution data at the moment, but the display pipeline can be overhauled to allow for multiscale image pyramids (2D/3D). volumina should automatically compute the image pyramids, cache them, and use them for displaying. The viewer can then improve the displayed quality progressively if needed, by choosing higher quality pyramid levels (e.g. if the user stopped moving through the volume, or is zooming in).
 
   * For example, [ImageJ2](http://developer.imagej.net/) already defines an HDF5 document layout for pyramids, and we might be able to use this design in ilastik as well.
   * Since [VIGRA](http://ukoethe.github.io/vigra/) already provides 2-dimensional pyramids, it may be natural to generalize them to higher dimensions instead of starting from scratch.
