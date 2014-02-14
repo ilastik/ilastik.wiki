@@ -37,7 +37,11 @@ The task is to change volumina to enable it to compute image pyramids (mipmaps) 
 **Mentors**: Thorben Kröger, Stuart Berg
 
 ## 2d/3d object browser not only in carving:
-  Although ilastik can segment and classify objects, there is no way to display them in 3D except in the carving workflow. We need a way to view selected objects, all objects or all objects with the same label, in the whole dataset or limited to a region of interest. A double click in the 3D display should center the slice views on this position.
+Although [ilastik](http://ilastik.github.io/index10.html) can segment and classify 3D objects, there is no way to display them in 3D except in the carving workflow. We need a way to view selected objects, all objects or all objects with the same label, in the whole dataset or limited to a region of interest. To display the 3D carving results, our viewer [volumina](https://github.com/Ilastik/volumina) simply uses [VTK](http://www.vtk.org)'s Python bindings. One could either extend this functionality to make it accessible in all views, or replace it with a better alternative.
+
+An important component of this task is the decision of which data to select and how to display it. Object classification results in binary masks for large 3D volumes. One could extract single objects from this mask and generate meshes (e.g. using Marching Cubes), or use a ray casting approach to display the iso-surface. The user should be able to navigate the 3D view in sync with the slice views as seen in the screenshot above. A double click in the 3D display should center the slice views on this position.
+
+**Additional ideas:** It would be nice to be able to overlay the rendered 3D object in the 2D slice views to give the user an impression of the 3D structure of the contour he sees in the slices.
 
 **Mentors**: Thorben Kröger, Stuart Berg, Carsten Haubold
 
