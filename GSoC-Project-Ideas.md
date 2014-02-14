@@ -54,11 +54,9 @@ formats. This project provides a good opportunity to become familiar with
 several image processing / machine learning algorithms while working on the
 current user interface of ilastik.
 
-The following  would make
-valuable improvements to the user experience of ilastik. (These can be divided
-into different GSoC projects.):
+The following would make valuable improvements to the user experience of ilastik:
 
-* Currently, object classification of ilastik only returns labels assigned to objects. Many users are requesting more: volumetric measurements of objects, simple statistics, export of meshes. 
+* Currently, object classification of ilastik only returns labels assigned to objects. Many users are requesting more: volumetric measurements of objects, simple statistics, export of meshes. (e.g. [fiji](http://imagej.nih.gov/ij/docs/guide/146-30.html) has a nice set of statistics)
 * Navigate to frames with labels
 * Import labels from other tools
 * Workflow graph viewer / editor
