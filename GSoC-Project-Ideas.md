@@ -34,7 +34,11 @@ The idea of this project is to improve the display performance by reimplementing
 
 The task is to change volumina to enable it to compute image pyramids (mipmaps) and operate on them. 
 
+**Required skills**: Python
+
 **Mentors**: Thorben Kröger, Stuart Berg
+
+**Contact:** [ilastik-devel@ilastik.org](mailto:ilastik-devel@ilastik.org)
 
 ## 2d/3d object browser not only in carving:
 Although [ilastik](http://ilastik.github.io/index10.html) can segment and classify 3D objects, there is no way to display them in 3D except in the carving workflow. We need a way to view selected objects, all objects or all objects with the same label, in the whole dataset or limited to a region of interest. To display the 3D carving results, our viewer [volumina](https://github.com/Ilastik/volumina) simply uses [VTK](http://www.vtk.org)'s Python bindings. One could either extend this functionality to make it accessible in all views, or replace it with a better alternative.
@@ -43,7 +47,11 @@ An important component of this task is the decision of which data to select and 
 
 **Additional ideas:** It would be nice to be able to overlay the rendered 3D object in the 2D slice views to give the user an impression of the 3D structure of the contour he sees in the slices.
 
+**Required skills**: Python, some 3D rendering / ray casting experience
+
 **Mentors**: Thorben Kröger, Stuart Berg, Carsten Haubold
+
+**Contact:** [ilastik-devel@ilastik.org](mailto:ilastik-devel@ilastik.org)
 
 # ilastik projects
 
@@ -73,12 +81,15 @@ The following would make valuable improvements to the user experience of ilastik
 
 **Mentors:** Anna Kreshuk, Stuart Berg, Burcin Erocal
 
+**Contact:** [ilastik-devel@ilastik.org](mailto:ilastik-devel@ilastik.org)
 
 ## lazy connected components:
 Connected component analysis allows one to move from a binary objects' mask to individual objects. In [ilastik](http://ilastik.org/sfn), this is the crucial bridge between pixel and object classification. However, unlike the rest of ilastik image operators, this one is not 'lazy' and performs computations for the whole data set, wasting time and memory. We have developed blockwise connected component analysis operators, but they are not applied in ilastik yet. The task for this project is to develop a lazy connected component building block for our processing pipeline. This incorporates caching neighbouring blocks, because the objects (often neurones) we look at here can extend over a large number of blocks. When caching the blocks, one also needs to ensure consistent object id's, which are a result of the connected component analysis, but could be different for each block. 
 
 If this feature is implemented, users will be able to interactively explore much larger datasets in the object classification workflow. (In the case that the performance turns out to be a show stopper, we recommend using C++ for the critical components and wrapping them in Python.)
 
-**Additional skills**: Python, optionally C++ 
+**Required skills**: Python, optionally C++ 
 
 **Mentors**: Ullrich Köthe, Thorben Kröger, Anna Kreshuk
+
+**Contact:** [ilastik-devel@ilastik.org](mailto:ilastik-devel@ilastik.org)
