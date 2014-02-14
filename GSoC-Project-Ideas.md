@@ -23,13 +23,10 @@ The idea of this project is to improve the display performance by reimplementing
 
 
 ## Multiscale views based on pyramids
+Currently, when a user navigates through a 3D volume, our [volumina](https://github.com/Ilastik/volumina) viewer always displays images in full resolution. This is sometimes not necessary, e.g. when moving through the volume along an axis where each slice is only displayed for a short time, or when zooming out. Our processing steps are designed to work on full resolution data at the moment, but the display pipeline can be overhauled to allow for multiscale image pyramids (2D/3D). Volumina should automatically compute the image pyramids, cache them, and use them for displaying. The viewer can then improve the displayed quality progressively if needed, by choosing higher quality pyramid levels (e.g. if the user stopped moving through the volume, or is zooming in).
 
-
-
-  * We should not re-invent the wheel here: For example, [ImageJ2](http://developer.imagej.net/) already defines an HDF5 document layout for pyramids, and we might be able to use this design in ilastik as well.
+  * For example, [ImageJ2](http://developer.imagej.net/) already defines an HDF5 document layout for pyramids, and we might be able to use this design in ilastik as well.
   * Since [VIGRA](http://ukoethe.github.io/vigra/) already provides 2-dimensional pyramids, it may be natural to generalize them to higher dimensions instead of starting from scratch.
-
-The task is to change volumina to enable it to compute image pyramids (mipmaps) and operate on them. 
 
 **Required skills**: Python
 
