@@ -76,14 +76,3 @@ The following would make valuable improvements to the user experience of ilastik
 **Mentors:** Anna Kreshuk, Stuart Berg, Burcin Erocal
 
 **Contact:** [ilastik-devel@ilastik.org](mailto:ilastik-devel@ilastik.org)
-
-## lazy connected components:
-Connected component analysis allows one to generate a label image from binary image of object masks. In [ilastik](http://ilastik.org/sfn), this is the crucial bridge between pixel and object classification. However, unlike the rest of ilastik image operators, this one is not 'lazy' and performs computations for the whole data set, wasting time and memory. We have developed blockwise connected component analysis operators, but they are not applied in ilastik yet. The task for this project is to develop a lazy connected component building block for our processing pipeline. This incorporates caching neighbouring blocks, because the objects (often neurones) we look at here can extend over a large number of blocks. When caching the blocks, one also needs to ensure consistent object id's, which are a result of the connected component analysis, but could be different for each block. 
-
-If this feature is implemented, users will be able to interactively explore much larger datasets in the object classification workflow. (In the case that the performance turns out to be a show stopper, we recommend using C++ for the critical components and wrapping them in Python.)
-
-**Required skills**: Python, optionally C++ 
-
-**Mentors**: Ullrich Köthe, Thorben Kröger, Anna Kreshuk
-
-**Contact:** [ilastik-devel@ilastik.org](mailto:ilastik-devel@ilastik.org)
