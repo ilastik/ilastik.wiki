@@ -1,0 +1,25 @@
+This roadmap is supposed to give an overview on the current state of ilastik and things to expect in the near future. It also stores ideas for new developments, which are too large to fit in a single github issue.
+
+**In code, but not yet (fully) documented**
+* Possibility to switch classifiers in pixel classification
+* Export of outputs other than probability maps
+
+**Currently under development**
+* Headless object classification
+* "Simple" Knime integration for the object classification workflow
+* Lazyflow speedups, including load optimization in batch processing
+* Special workflow for the iiboost features and classifier for 3D neural EM data
+* "Lazy" connected components and blockwise object features
+
+**What else we'd like to have**
+* Error correction in carving: assign supervoxels to objects by clicking
+* Documentation as protocols, extending to other packages. E.g. how to segment cells in ilastik and then do analysis in FiJi.  
+* Label import
+* Variable importance for classification
+* Navigate to labels
+* Simpler object feature selection dialog with feature groupings
+* Workflow graph viewer / editor
+* Overview of prediction results as a histogram of classes over time or over the stack
+* Multiscale views. More details [here](https://github.com/ilastik/ilastik/wiki/GSoC-Project-Ideas).
+* 2d/3d object browser and mesh export for workflows other than carving. More details [here](https://github.com/ilastik/ilastik/wiki/GSoC-Project-Ideas).
+* OpenGL blending in volumina. More details [here](https://github.com/ilastik/ilastik/wiki/GSoC-Project-Ideas).
