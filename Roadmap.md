@@ -10,6 +10,7 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 * Lazyflow speedups, including load optimization in batch processing
 * Special workflow for the iiboost features and classifier for 3D neural EM data
 * "Lazy" connected components and blockwise object features
+* Conservation Tracking workflow
 
 **What else we'd like to have**
 * Error correction in carving: assign supervoxels to objects by clicking
