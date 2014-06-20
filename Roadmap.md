@@ -24,3 +24,4 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 * Multiscale views. More details [here](https://github.com/ilastik/ilastik/wiki/GSoC-Project-Ideas).
 * 2d/3d object browser and mesh export for workflows other than carving. More details [here](https://github.com/ilastik/ilastik/wiki/GSoC-Project-Ideas).
 * OpenGL blending in volumina. More details [here](https://github.com/ilastik/ilastik/wiki/GSoC-Project-Ideas).
+* Plugins for pixel classification features
