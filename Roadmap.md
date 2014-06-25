@@ -11,6 +11,7 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 * Special workflow for the iiboost features and classifier for 3D neural EM data
 * "Lazy" connected components and blockwise object features
 * Conservation Tracking workflow
+* General Preprocessing: Cropping (already in a branch), and downsampling.
 
 **What else we'd like to have**
 * Error correction in carving: assign supervoxels to objects by clicking
@@ -25,3 +26,5 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 * 2d/3d object browser and mesh export for workflows other than carving. More details [here](https://github.com/ilastik/ilastik/wiki/GSoC-Project-Ideas).
 * OpenGL blending in volumina. More details [here](https://github.com/ilastik/ilastik/wiki/GSoC-Project-Ideas).
 * Plugins for pixel classification features
+* Rethink the headless interface: JSON input
+* "Fancy" 3D visualization (e.g. the translucent volume rendering from NeuTu)
