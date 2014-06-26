@@ -28,3 +28,4 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 * Plugins for pixel classification features
 * Rethink the headless interface: JSON input
 * "Fancy" 3D visualization (e.g. the translucent volume rendering from NeuTu)
+* "Dummy" workflow for individual applet testing
