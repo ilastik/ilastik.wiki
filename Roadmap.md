@@ -29,3 +29,6 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 * Rethink the headless interface: JSON input
 * "Fancy" 3D visualization (e.g. the translucent volume rendering from NeuTu)
 * "Dummy" workflow for individual applet testing
+* GUI for switching classifiers, with custom parameter dialogues for each classifier
+* QT5 and python3 - which dependencies support it already?
+
