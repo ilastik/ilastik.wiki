@@ -32,4 +32,6 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 * GUI for switching classifiers, with custom parameter dialogues for each classifier
 * QT5 and python3 - which dependencies support it already?
 * Undo/redo for all user annotation
+* Show the same view in all applets
+* Start object classification from connected components
 
