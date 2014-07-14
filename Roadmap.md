@@ -14,6 +14,7 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 * General Preprocessing: Cropping (already in a branch), and downsampling.
 
 **What else we'd like to have**
+* Read special hdf5 formats, e.g. from Fiji, Matlab
 * Error correction in carving: assign supervoxels to objects by clicking
 * Documentation as protocols, extending to other packages. E.g. how to segment cells in ilastik and then do analysis in FiJi.  
 * Label import
