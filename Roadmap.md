@@ -12,6 +12,7 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 * "Lazy" connected components and blockwise object features
 * Conservation Tracking workflow
 * General Preprocessing: Cropping (already in a branch), and downsampling.
+* Cmd-line utilities: Run scripts from bin/ using the ilastik environment and python interpreter (already works for mac...)
 
 **What else we'd like to have**
 * Read special hdf5 formats, e.g. from Fiji, Matlab
