@@ -3,14 +3,14 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 **In code, but not yet (fully) documented**
 * Possibility to switch classifiers in pixel classification
 * Export of outputs other than probability maps
+* Headless object classification
+* Conservation Tracking workflow
 
 **Currently under development**
-* Headless object classification
 * "Simple" Knime integration for the object classification workflow
 * Lazyflow speedups, including load optimization in batch processing
 * Special workflow for the iiboost features and classifier for 3D neural EM data
 * "Lazy" connected components and blockwise object features
-* Conservation Tracking workflow
 * General Preprocessing: Cropping (already in a branch), and downsampling.
 * Cmd-line utilities: Run scripts from bin/ using the ilastik environment and python interpreter (already works for mac...)
 
