@@ -19,6 +19,7 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 * Read special hdf5 formats, e.g. from Fiji, Matlab
 * Import 5D data from lists of pngs, e.g. as list of files named vol-T##-Z###-C##.png
 * Error correction in carving: assign supervoxels to objects by clicking
+* Reimplement carving back-end using vigra's graph-based algorithms. (Current Cython implementation is very slow.)
 * Documentation as protocols, extending to other packages. E.g. how to segment cells in ilastik and then do analysis in FiJi.  
 * Label import
 * Variable importance for classification
