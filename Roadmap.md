@@ -1,18 +1,16 @@
 This roadmap is supposed to give an overview on the current state of ilastik and things to expect in the near future. It also stores ideas for new developments, which are too large to fit in a single github issue.
 
 **In code, but not yet (fully) documented**
-* Possibility to switch classifiers in pixel classification
+* Possibility to switch classifiers in pixel classification (text based configuration possibility is not there yet)
 * Export of outputs other than probability maps
 * Headless object classification
-* Conservation Tracking workflow
 
 **Currently under development**
 * "Simple" Knime integration for the object classification workflow
-* Lazyflow speedups, including load optimization in batch processing
+* Lazyflow speedups, including start-up time optimization in batch processing
 * Special workflow for the iiboost features and classifier for 3D neural EM data
 * "Lazy" connected components and blockwise object features
-* General Preprocessing: Cropping (already in a branch), and downsampling.
-* Cmd-line utilities: Run scripts from bin/ using the ilastik environment and python interpreter (already works for mac...)
+* General Preprocessing: Cropping (already in a branch), and downsampling (as a separate workflow, which would transform an arbitrary data pile into an hdf5, best suited for ilastik)
 * Decomposing inference for Automated Tracking
 
 **What else we'd like to have**
@@ -22,7 +20,7 @@ This roadmap is supposed to give an overview on the current state of ilastik and
 * Reimplement carving back-end using vigra's graph-based algorithms. (Current Cython implementation is very slow.)
 * Documentation as protocols, extending to other packages. E.g. how to segment cells in ilastik and then do analysis in FiJi.  
 * Label import
-* Variable importance for classification
+* Variable importance for classification (as computed by random forest)
 * Navigate to labels
 * Simpler object feature selection dialog with feature groupings
 * Workflow graph viewer / editor
