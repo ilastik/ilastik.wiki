@@ -1,3 +1,7 @@
+### We are not participating in GSoC in 2016!
+
+***
+
 # volumina projects
 
 ## Use OpenGL for blending layers in volumina
