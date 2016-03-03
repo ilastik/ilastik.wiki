@@ -1,26 +1,20 @@
 This roadmap is supposed to give an overview on the current state of ilastik and things to expect in the near future. It also stores ideas for new developments, which are too large to fit in a single github issue.
 
-**In code, but not yet (fully) documented**
-* Possibility to switch classifiers in pixel classification (text based configuration possibility is not there yet)
-* Export of outputs other than probability maps
-* Headless object classification
+**In code, but not yet (fully) enabled or documented**
+* Possibility to switch classifiers in pixel classification - in debug mode already present
+* Lazy connected components from python side
 
-**Currently under development**
-* "Simple" Knime integration for the object classification workflow
-* Lazyflow speedups, including start-up time optimization in batch processing
-* Special workflow for the iiboost features and classifier for 3D neural EM data
-* "Lazy" connected components and blockwise object features
-* General Preprocessing: Cropping (already in a branch), and downsampling (as a separate workflow, which would transform an arbitrary data pile into an hdf5, best suited for ilastik)
-* Decomposing inference for Automated Tracking
-* Reimplement carving back-end using vigra's graph-based algorithms. (Current Cython implementation is very slow.)
+**Coming soon**
+* Interactive feature selection
+* Structured learning for tracking
+* Multicut workflow for globally optimal image segmentation
 
 **What else we'd like to have**
 * Read special hdf5 formats, e.g. from Fiji, Matlab
 * Import 5D data from lists of pngs, e.g. as list of files named vol-T##-Z###-C##.png
 * Error correction in carving: assign supervoxels to objects by clicking
 * Documentation as protocols, extending to other packages. E.g. how to segment cells in ilastik and then do analysis in FiJi. 
-* Label import
-* Variable importance for classification (as computed by random forest)
+* Variable importance for classification (as computed by random forest) - see pull request
 * Navigate to labels
 * Simpler object feature selection dialog with feature groupings
 * Overview of prediction results as a histogram of classes over time or over the stack
