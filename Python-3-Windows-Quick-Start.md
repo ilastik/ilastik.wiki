@@ -1,6 +1,6 @@
 ## How to create a ilastik environment with conda
 
-1. Download or checkout the file _ilastik_env_package_list_export.txt_ from the _python3-win_ branch of [https://github.com/ilastik/ilastik-build-conda](https://github.com/ilastik/ilastik-build-conda)
+1. Download or checkout the file _ilastik_env_package_list_export.txt_ from the repository [https://github.com/dstronczek/ilastik_py3win_quick_start]
 2. Use the following command (you can change the name of the environment if you want):
     `conda create --name ilastik_env --file ilastik_env_package_list_export.txt --override-channels -c defaults -c conda-forge -c DavidStronczek`
 3. Confirm the installation. This make take a while.
@@ -18,7 +18,7 @@ This should be fixed in future ilastik versions.
 6. Compile the python code with the python in your ilastik environment. In _ilastik-meta_ execute the following command:  
     `activate ilastik_env`  
     `python -m compileall lazyflow volumina ilastik`
-7. Download or checkout the file _ilastik-meta.pth_ from the _python3-win_ branch of [https://github.com/ilastik/ilastik-build-conda](https://github.com/ilastik/ilastik-build-conda) and copy it into your conda environment into the folder _\Lib\site-packages\_
-8. Download or checkout the file _default_ilastikrc_ from the _python3-win_ branch of [https://github.com/ilastik/ilastik-build-conda](https://github.com/ilastik/ilastik-build-conda) and copy it into your home folder (c:\users\YourName\) as _.ilasticrc_
+7. Download or checkout the file _ilastik-meta.pth_ from the repository [https://github.com/dstronczek/ilastik_py3win_quick_start] and copy it into your conda environment into the folder _\Lib\site-packages\_
+8. Download or checkout the file _default_ilastikrc_ from the repository [https://github.com/dstronczek/ilastik_py3win_quick_start] and copy it into your home folder (c:\users\YourName\) as _.ilasticrc_
 9. In the folder path\to\conda\envs\ilastik_env\ilastik-meta\ilastik execute the following to start ilastik  
     `python ilastik.py`
