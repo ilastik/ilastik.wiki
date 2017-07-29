@@ -5,11 +5,11 @@
     `conda create --name ilastik_env --file ilastik_env_package_list_export.txt --override-channels -c defaults -c conda-forge -c DavidStronczek`
 3. Confirm the installation. This make take a while.
 4. Download or checkout the branch qt5py3 of the ilastik-meta repo into the conda environment:
-    `cd path\to\conda\envs\ilastik_env\  
-    git clone https://github.com/ilastik/ilastik-meta  
-    cd ilastik-meta  
-    git checkout qt5py3  
-    git submodule update --init --recursive`
+    `cd path\to\conda\envs\ilastik_env\`  
+    `git clone https://github.com/ilastik/ilastik-meta`  
+    `cd ilastik-meta`  
+    `git checkout qt5py3`  
+    `git submodule update --init --recursive`
 5. TEMPORARY FIX: Fix a bug in the file ilastik-meta/ilastik/ilastik/workflows/__init__.py. Change line 67
     `from .tracking.structured.structuredTrackingWorkflow import StructuredTrackingWorkflowFromBinary`  
 to include the second import  
