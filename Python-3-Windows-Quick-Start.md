@@ -10,7 +10,7 @@
     `cd ilastik-meta`  
     `git checkout qt5py3`  
     `git submodule update --init --recursive`
-5. TEMPORARY FIX: Fix a bug in the file _ilastik-meta/ilastik/ilastik/workflows/__init__.py_. Change line 67
+5. TEMPORARY FIX: Fix a bug in the file _ilastik-meta/ilastik/ilastik/workflows/\_\_init\_\_.py_. Change line 67
     `from .tracking.structured.structuredTrackingWorkflow import StructuredTrackingWorkflowFromBinary`  
 to include the second import  
     `from .tracking.structured.structuredTrackingWorkflow import StructuredTrackingWorkflowFromBinary, StructuredTrackingWorkflowFromPrediction`  
