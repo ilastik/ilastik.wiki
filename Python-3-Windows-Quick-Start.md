@@ -15,10 +15,10 @@
 to include the second import  
     `from .tracking.structured.structuredTrackingWorkflow import StructuredTrackingWorkflowFromBinary, StructuredTrackingWorkflowFromPrediction`  
 This should be fixed in future ilastik versions.
-6. Compile the python code with the python in your ilastik environment. In ilastik-meta execute the following command:
-    `activate ilastik_env  
-    python -m compileall lazyflow volumina ilastik`
+6. Compile the python code with the python in your ilastik environment. In ilastik-meta execute the following command:  
+    `activate ilastik_env`  
+    `python -m compileall lazyflow volumina ilastik`
 7. Download or checkout the file 'ilastik-meta.pth' from the 'python3-win' branch of https://github.com/ilastik/ilastik-build-conda and copy it into your conda environment into the folder '\Lib\site-packages\'
 8. Download or checkout the file 'default_ilastikrc' from the 'python3-win' branch of https://github.com/ilastik/ilastik-build-conda and copy it into your home folder (c:\users\YourName\) as '.ilasticrc'
-9. In the folder path\to\conda\envs\ilastik_env\ilastik-meta\ilastik execute the following to start ilastik
+9. In the folder path\to\conda\envs\ilastik_env\ilastik-meta\ilastik execute the following to start ilastik  
     `python ilastik.py`
