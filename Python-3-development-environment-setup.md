@@ -1,0 +1,48 @@
+Setting up a new development environment for ilastik with conda and python 3 should be simple, just follow the steps below.
+
+**Requirements:**
+
+* Linux or Mac OS (>= 10.9) , Windows support is coming soon
+* Conda (download the one for your OS [here](https://conda.io/miniconda.html), can be python 2 or 3, but 3 is preferred)
+
+## 1. Install all of ilastik's dependencies with or without solvers:
+
+If you do not have Gurobi or CPLEX, create a new environment with the `ilastik-dependencies-no-solvers` package by running: 
+```bash
+conda create -n ilastik-py3 ilastik-dependencies-no-solvers python=3.6 numpy=1.12 -c ilastik-forge -c conda-forge
+```
+
+If you have Gurobi and/or CPLEX, use:
+
+```bash
+CPLEX_ROOT_DIR=/path/to/your/cplex GUROBI_ROOT_DIR=/path/to/your/gurobi/{{your-os}}64 conda create -n ilastik-py3 ilastik-dependencies python=3.6 numpy=1.12 -c ilastik-forge -c conda-forge
+```
+
+## 2. Clone all ilastik repositories and make them available in the environment
+
+To get ilastik in the development setup, clone `ilastik-meta` and get its submodules. We will refer to the path where you clone `ilastik-meta` as `/your/path/to/ilastik-meta` below.
+
+```bash
+git clone https://github.com/ilastik/ilastik-meta
+cd ilastik-meta
+git submodule init
+git submodule update --recursive
+git submodule foreach git checkout master
+```
+
+Then add a file `ilastik-meta.pth` to `/your/path/to/conda/env/ilastik-py3/lib/python3.6/site-packages`, with 
+contents
+
+```
+/your/path/to/ilastik-meta/lazyflow
+/your/path/to/ilastik-meta/volumina
+/your/path/to/ilastik-meta/ilastik
+```
+
+## 3. Start ilastik
+
+```bash
+source activate ilastik-py3
+cd /your/path/to/ilastik-meta/ilastik
+python ilastik.py
+```
