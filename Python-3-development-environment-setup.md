@@ -1,4 +1,4 @@
-Setting up a new development environment for ilastik with conda and python 3 should be simple, just follow the steps below.
+Setting up a new development environment for ilastik with conda and python 3 should be simple, just follow the steps below. If you need to build the packages yourself, see the **building** section at the bottom of this page.
 
 **Requirements:**
 
@@ -49,3 +49,7 @@ source activate ilastik-py3
 cd /your/path/to/ilastik-meta/ilastik
 python ilastik.py
 ```
+
+# Building packages yourself
+
+Building conda packages from the dependencies that were not present in any repository before, or that we have altered to suit our needs, is automated by the scripts in [https://github.com/ilastik/ilastik-publish-packages](https://github.com/ilastik/ilastik-publish-packages)
