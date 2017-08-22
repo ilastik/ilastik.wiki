@@ -52,13 +52,19 @@ related project: https://github.com/orgs/ilastik/projects/3
 * `OpSimpleBlockedArrayCache`: makes sure `OpUnblockedArayCache` never sees a request that isn't block aligned
   * manages two different kinds of locks: one for the whole cache and little locks, one for each block
   * `fixAtCurrent`: dirty notifications are not forwarded immediately. once this is set to `False`, they are forwarded downstream. Related to `freezeCache`
+  * `CleanBlocks`: for saving currently valid slices to the project and restoring again
 * `OpUnblockedArrayCache`, not to be used in workflow directly. Not aware of blocking scheme. Stores each requests exactly as provided `roi` by saving `start`, `stop` and `data`. LZ4 compressed `vigra.ChunkedArrays`
-*
+* `opCompressedCache`: depracated, should not used for new operators, deprecation warning, only operator tat needs it OpCompressedUserLabelArray -> stores brushstrokes
 
 ## Unsorted remarks
 
 * `jsonConfig`, module developed by Stuart, can specify types for fields. should not be used anymore, use `jsonSchema` instead
 * build the docs: `push-to-origin-gh-pages.sh`
+* `dirty`-notifications are there predominantly for the viewer; to know what to re-request when something has been changed
 * 
 
 ## `slot.py`
+
+## Unsure:
+
+* `Operator.setInSlot`: to shove read data (from disk?!). Goes through the connections in the `graph`. Will call `setInslot` for all connected operators
