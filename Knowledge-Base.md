@@ -61,10 +61,18 @@ related project: https://github.com/orgs/ilastik/projects/3
 * `jsonConfig`, module developed by Stuart, can specify types for fields. should not be used anymore, use `jsonSchema` instead
 * build the docs: `push-to-origin-gh-pages.sh`
 * `dirty`-notifications are there predominantly for the viewer; to know what to re-request when something has been changed
-* 
+* lazyFlowClassifiers: two kinds: Vector-wise and pixel-wise
+  * vector-wise: more or less no spatial awareness: flat list of vectors
+* `Request`: `threadPool`: can be used independently, guarantees that functions run on the same threads if paused and resumed
+* `RESTFulVolume`: huge volume in multiple h5 files, interfaced as a single volume in ilastik
+* `multiprocessHdf.py`: compressed h5py reading is slow. This utility uses the multiprocessing module to read compressed data. Could get rid off.
+* `roi.py`: `tinyVector`, not related to vigra. Motivation: numpy arrays have a large amount of overhead. Could be simplified, as it implements subset of numpy api. Do timing analysis: construction, vs computation and then maybe get rid off
 
 ## `slot.py`
+
+* 
 
 ## Unsure:
 
 * `Operator.setInSlot`: to shove read data (from disk?!). Goes through the connections in the `graph`. Will call `setInslot` for all connected operators
+* `RoiRequestBatch`: totalVolume: in number of pixels
