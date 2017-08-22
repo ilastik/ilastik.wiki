@@ -70,9 +70,29 @@ related project: https://github.com/orgs/ilastik/projects/3
 
 ## `slot.py`
 
-* 
+* `Slot` doesn't have a `parent`, but it belongs to an `Operator` and has a reference to it
+* multi-level slots are "operators" to slots that are contained within them
+  * `_getRealOperator`: should be `getParent`, we need to name the enclosing multi-level slot kind of differently
+* `ValueRequest`: when using a `requestObject` (request.py) it is assumed that there is some computation involved in getting the values. But for simple values, this whole machinery with greenlets is overkill. So for value (or non-compute) slots the `ValueRequest` mimics a `Request`, but doesn't trigger the machinery
+  * there should be two types of slots: 1) slots that are like a parameter, 2) slots that support slicing
+* level-1 slot to level-1 slot: it only connects partners (the individual slots inside those level-1 slots) directly
+* in `setupOutputs`: never call another operators `execute` function: it changes `graph` while it is being setup
+* `ObejectclassificationWorkflow`: implemented with the ideas of using `stype` and `rtype`, and made it a lot more complicated
 
 ## Unsure:
 
+### Unsorted
+
 * `Operator.setInSlot`: to shove read data (from disk?!). Goes through the connections in the `graph`. Will call `setInslot` for all connected operators
 * `RoiRequestBatch`: totalVolume: in number of pixels
+* `RequestOperationWrapper`: Should only appear in tracebacks
+* `setDirty`: no change if the value is the same as before
+* `Graph`: gui is most expensive listener for signals from slots. If many changes appear, the gui should only listen to the last signal of a particular kind from a particular origin
+  * `is_setup_fn`: everything that affects the topology of the graph, it keeps a counter
+  * `call_when_setup_finished`: for filtering out the signals from the graph during setup
+
+### `slot.py`
+
+* `back_propagate_values`:
+  * either you have a connected slot or you call `setValue`
+  * it enables setting `setValue`
