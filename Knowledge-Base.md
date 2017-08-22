@@ -2,7 +2,7 @@ related project: https://github.com/orgs/ilastik/projects/3
 
 # Ilastik
 
-## Applets
+## Applet
 
 * `DataSelectionApplet` is initialized with `syncWithImageIndex=False`: `DataSelectionApplet` signals the workflow/shell to add/remove lanes. Other applets' slots are resized accordingly
 * `BatchProcessingApplet`: has no top-level operator. Encapsulates the logic to drive the other applets
@@ -14,8 +14,6 @@ related project: https://github.com/orgs/ilastik/projects/3
 * Synchronization between applets is realized using slots in top-level operators
 * `TopLevelOperator`: needs to implement three functions from `OpMultiLaneWrapper`
 * `OpMultiLaneWrapper`: adds the concept of lanes
-
-## Unsorted remarks
 
 ## Workflow
 
@@ -29,11 +27,22 @@ related project: https://github.com/orgs/ilastik/projects/3
   * extra operators can be inserted between the applets here
   * logic for managing events between applets, or how applets affect one another should be added here
   * `DataExportApplet.topLevelOperator.getLane(laneIndex)`: the images to export have to be connected one-by-one
-
+* Pixelclassification works on multiple lanes simultaneously -> cannot use `OpMultiLaneWrapper`, as it shares lanes in the classifier. It was written by hand with level-1 slots
+* `handleAppletStateUpdateRequested`: signal fired by applet; up to the applet writer to fire it whenever it makes sense (workflow is not polling for applet changes). So in the workflow, status of all applets should be checked here. Enable/disable applets
+* `handleAppletChanged`: most of the workflows don't do something here. User switches applets by clicking.
+* `getLane`: returns an object (view) of one specific internal operator in a `MultiLaneOperator` with the applet inputs connected
 
 ## Operator
 
-* `getLane`: returns an object (view) of one specific internal operator in a `MultiLaneOperator` with the applet inputs connected
+## Unsorted remarks
+
+* `ProjectManager` interacts with `.ilp`-files
+* command-line arguments are consumed in a hierarchical manner: first `ilastik_main.py`, then the respective `workflow` to the `applets`. Each provides unused arguments to the next level.
+* if `freezeCache` is `True`: cached slot will always return something: zeros. The point of freeze cache is to not compute
+* `prepareForNewLane` in pixelClassification includes the following _hack_: as a result of dirty notifications the classifier might get destroyed when a new lane is added; so the classifier state is stored before the graph is modified, and inserted after setup is finished
+* in batch processing _for each file:_ add a lane, do processing and export, remove lane. Essentially it should work with a single lane as well, by just changing the file name, but in practice it somehow didn't work
+* `DataExportApplet.prepare_lane_for_export` is set it directly in code instead of sub-classing (which would also be fine). It was just monkeypatched instead of bothering with the subclass for practical reasons
+
 
 # Lazyflow
 
