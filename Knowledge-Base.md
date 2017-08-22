@@ -44,6 +44,21 @@ related project: https://github.com/orgs/ilastik/projects/3
 
 # Lazyflow
 
+## Caches
+
+* `OpBlockedArrayCache`: has a handle to background thread that is controlling all the caches. Has a bypass mode. BypassMode: it should respect the blockshape 
+* `cacheMemoryManager`: background thread, keeps a list of caches and manages them. uses `psutil` via `Memory` class in lazyflow
+* `BlockShape`: (1, None, None, None, 3): single timeslice, all spatial dimensions and 3 channels
+* `OpSimpleBlockedArrayCache`: makes sure `OpUnblockedArayCache` never sees a request that isn't block aligned
+  * manages two different kinds of locks: one for the whole cache and little locks, one for each block
+  * `fixAtCurrent`: dirty notifications are not forwarded immediately. once this is set to `False`, they are forwarded downstream. Related to `freezeCache`
+* `OpUnblockedArrayCache`, not to be used in workflow directly. Not aware of blocking scheme. Stores each requests exactly as provided `roi` by saving `start`, `stop` and `data`. LZ4 compressed `vigra.ChunkedArrays`
+*
+
 ## Unsorted remarks
+
+* `jsonConfig`, module developed by Stuart, can specify types for fields. should not be used anymore, use `jsonSchema` instead
+* build the docs: `push-to-origin-gh-pages.sh`
+* 
 
 ## `slot.py`
