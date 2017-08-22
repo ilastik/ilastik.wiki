@@ -32,8 +32,6 @@ related project: https://github.com/orgs/ilastik/projects/3
 * `handleAppletChanged`: most of the workflows don't do something here. User switches applets by clicking.
 * `getLane`: returns an object (view) of one specific internal operator in a `MultiLaneOperator` with the applet inputs connected
 
-## Operator
-
 ## Unsorted remarks
 
 * `ProjectManager` interacts with `.ilp`-files
@@ -42,7 +40,7 @@ related project: https://github.com/orgs/ilastik/projects/3
 * `prepareForNewLane` in pixelClassification includes the following _hack_: as a result of dirty notifications the classifier might get destroyed when a new lane is added; so the classifier state is stored before the graph is modified, and inserted after setup is finished
 * in batch processing _for each file:_ add a lane, do processing and export, remove lane. Essentially it should work with a single lane as well, by just changing the file name, but in practice it somehow didn't work
 * `DataExportApplet.prepare_lane_for_export` is set it directly in code instead of sub-classing (which would also be fine). It was just monkeypatched instead of bothering with the subclass for practical reasons
-
+* `shell`: `numpyAllocationTracking`: in debug mode, if our package is installed and it will display out biggest allocations
 
 # Lazyflow
 
