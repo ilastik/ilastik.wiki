@@ -96,12 +96,15 @@ related project: https://github.com/orgs/ilastik/projects/3
 
 ## `slot.py`
 
-* `Slot` doesn't have a `parent`, but it belongs to an `Operator` and has a reference to it
-* multi-level slots are "operators" to slots that are contained within them
-  * `_getRealOperator`: should be `getParent`, we need to name the enclosing multi-level slot kind of differently
+* Slots have multiple levels.
+  * Level-zero means just directly connecting "values"
+  * Level-one slots = _multislot_ of level-zero slots. Connections connect contained partners. 
+  * It is allowed to connect from a single level-zero slot to a (multi) level-one slot, will duplicate data for all contained level-zero slots. Going from level-one slot to level-zero slot is forbidden.
+  * When connecting a level-1 slot to another level-1 slot: it only connects partners (the individual slots inside those level-1 slots) directly
+* A `Slot` doesn't have a `parent`, but it belongs to an `Operator` and has a reference to it
+  * multi-level slots are "operators" to slots that are contained within them. To still get the surrounding operator use `getRealOperator()`. [**TODO**](https://github.com/orgs/ilastik/projects/3#card-4302774) `_getRealOperator`: should be a more informative name like `getParent`, we need to name the enclosing multi-level slot kind of differently
 * `ValueRequest`: when using a `requestObject` (request.py) it is assumed that there is some computation involved in getting the values. But for simple values, this whole machinery with greenlets is overkill. So for value (or non-compute) slots the `ValueRequest` mimics a `Request`, but doesn't trigger the machinery
-  * there should be two types of slots: 1) slots that are like a parameter, 2) slots that support slicing
-* level-1 slot to level-1 slot: it only connects partners (the individual slots inside those level-1 slots) directly
+  * there should be multiple types of slots: 1) slots that are like a parameter, and 2) slots that support slicing. Of both kinds, slots can be a simple _value_ or _computed_.
 * in `setupOutputs`: never call another operators `execute` function: it changes `graph` while it is being setup
 * `ObejectclassificationWorkflow`: implemented with the ideas of using `stype` and `rtype`, and made it a lot more complicated
 
