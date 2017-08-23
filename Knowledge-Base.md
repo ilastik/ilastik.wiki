@@ -12,7 +12,7 @@ related project: https://github.com/orgs/ilastik/projects/3
 * `Applet.getMultiLaneGui`: class to provide all controls (applet gui, centralWidget, layerControls, and menu if applet has one) for each configured lane
 * Mixin inheritance pattern has proven useful to combine guis that might also be used separately. E.g. `EdgeTrainingWithMulticutGui`
 * Synchronization between applets is realized using slots in top-level operators, but an applet can also report progress and fire signals to the shell
-* `TopLevelOperator`: needs to implement three functions from `OpMultiLaneWrapper`
+* `TopLevelOperator`: needs to implement three functions from `OpMultiLaneWrapper`: `addLane`, `removeLane`, `getLane`
 * `OpMultiLaneWrapper`: adds the concept of lanes around single-lane top level operators of applets.
 * Serialization only happens if a slot is dirty. To serialize data that is not part of a slot, create a fake output slot.
 
@@ -30,19 +30,26 @@ related project: https://github.com/orgs/ilastik/projects/3
 ## Workflow
 
 * `Workflow` is just a big `Operator`. Each `Applet` inside has its own top-level operator
-* if no name is provided to a workflow, a _hacky_ name is constructed that is used for storage in the project file. displayName was added -> doesn't affect storage in project file
+* Has two names: one that is displayed to the user (`displayName`), and one used to identify the workflow type from project files.
 * `defaultAppletIndex`: index of the applet in `Workflow.applets` that is shown when a new project is opened
-* `ROLE_NAMES`: mandatory names need to come first
-* `imageNameListSlot`: must be overridden: should return a list of image names
+* First applet is generally `DataSelctionApplet`
+  * need to provide `ROLE_NAMES` describing which data can be used as input: mandatory names need to come first
+  * [**FIXME**](https://github.com/orgs/ilastik/projects/3#card-4334164): from the GUI it is not obvious which roles are optional
+  * `imageNameListSlot`: must be overridden in the workflow: should return a list of image names
+  * required axis ordering can be enforced here
 * `workflow_cmdline_args`: whatever command line args that weren't consumed by main `ArgumentParser`
 * `connectLane`: most important function, executed once a lane has been added to every applet
-  * extra operators can be inserted between the applets here
+  * extra operators can be inserted between the applets here, but should have the workflow set as their parent
   * logic for managing events between applets, or how applets affect one another should be added here
   * `DataExportApplet.topLevelOperator.getLane(laneIndex)`: the images to export have to be connected one-by-one
+  *  _Attention_: if slots from multiple lanes are connected to a shared operator like a classifier, it will become dirty even if no new training data is available on the new lane yet. This can be circumvented by storing the previous state in `prepareForNewLane()` and restoring it in `handleNewLanesAdded()`.
 * Pixelclassification works on multiple lanes simultaneously -> cannot use `OpMultiLaneWrapper`, as it shares lanes in the classifier. It was written by hand with level-1 slots
 * `handleAppletStateUpdateRequested`: signal fired by applet; up to the applet writer to fire it whenever it makes sense (workflow is not polling for applet changes). So in the workflow, status of all applets should be checked here. Enable/disable applets
-* `handleAppletChanged`: most of the workflows don't do something here. User switches applets by clicking.
+* `handleAppletChanged`: most of the workflows don't do something here. Fired when user switches applets by clicking.
 * `getLane`: returns an object (view) of one specific internal operator in a `MultiLaneOperator` with the applet inputs connected
+* `onProjectLoaded()` is the method where the workflow can be set up, also performing additional configuration based on `cmdline` args which were provided to to the constructor already, but there we can't configure anything yet because applets are not set up.
+* In the case of exporting `N` lanes, `DataExportApplet` will call its methods `prepare_for_entire_export()`, `N x prepare_for_lane_export()`, `N x post_process_lane_export()`, and `post_process_entire_export()`. The workflow can implement them by monkey patching them into the `DataExportApplet`.
+* The _multicut_ workflow could be seen as a reference, as it is closest to how workflows were meant to be designed.
 
 ## Unsorted remarks
 
