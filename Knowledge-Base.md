@@ -57,33 +57,42 @@ related project: https://github.com/orgs/ilastik/projects/3
 * if `freezeCache` is `True`: cached slot will always return something: zeros. The point of freeze cache is to not compute
 * `prepareForNewLane` in pixelClassification includes the following _hack_: as a result of dirty notifications the classifier might get destroyed when a new lane is added; so the classifier state is stored before the graph is modified, and inserted after setup is finished
 * in batch processing _for each file:_ add a lane, do processing and export, remove lane. Essentially it should work with a single lane as well, by just changing the file name, but in practice it somehow didn't work
-* `DataExportApplet.prepare_lane_for_export` is set it directly in code instead of sub-classing (which would also be fine). It was just monkeypatched instead of bothering with the subclass for practical reasons
 
 # Lazyflow
 
+(There is an outdated [wish-list](https://gist.github.com/stuarteberg/84e0b4dae088cb537a51) by Stuart for improvements.)
+
 ## Caches
 
-* `OpBlockedArrayCache`: has a handle to background thread that is controlling all the caches. Has a bypass mode. BypassMode: it should respect the blockshape 
-* `cacheMemoryManager`: background thread, keeps a list of caches and manages them. uses `psutil` via `Memory` class in lazyflow
-* `BlockShape`: (1, None, None, None, 3): single timeslice, all spatial dimensions and 3 channels
+* If an output of an operator should be cached, create a wrapper operator that internally feeds the original output to the cache, and serves the cached output to the outside.
+  * Some operators have an output and cache, where the output is connected to the cache-input internally. This is _bad design_ and should not be done.
+* `OpBlockedArrayCache`: caches results of a configured `blockShape`, so all upstream operators only see requests of this shape, and requests to the operator are broken down into the required blocks
+  * Has a bypass mode for headless mode. In bypass mode it makes sure requests still respect the `blockShape` even though they are not cached.
+  * requests of shape e.g. (1, None, None, None, 3): single timeslice, all spatial dimensions and 3 channels
+* `cacheMemoryManager`: background thread, keeps a list of all caches and manages them. uses `psutil` via `Memory` class in lazyflow
 * `OpSimpleBlockedArrayCache`: makes sure `OpUnblockedArayCache` never sees a request that isn't block aligned
   * manages two different kinds of locks: one for the whole cache and little locks, one for each block
   * `fixAtCurrent`: dirty notifications are not forwarded immediately. once this is set to `False`, they are forwarded downstream. Related to `freezeCache`
   * `CleanBlocks`: for saving currently valid slices to the project and restoring again
 * `OpUnblockedArrayCache`, not to be used in workflow directly. Not aware of blocking scheme. Stores each requests exactly as provided `roi` by saving `start`, `stop` and `data`. LZ4 compressed `vigra.ChunkedArrays`
-* `opCompressedCache`: depracated, should not used for new operators, deprecation warning, only operator tat needs it OpCompressedUserLabelArray -> stores brushstrokes
+* `opCompressedCache`: depracated, should not used for new operators, deprecation warning, only operator tat needs it OpCompressedUserLabelArray -> stores brushstrokes (requires `setDirty` functionality).
+* `OpSlicedBlockedArrayCache` is a combination of 3 caches for `xy`, `xz` and `yz` planes to serve ortho-view viewer requests as fast as possible.
 
 ## Unsorted remarks
 
 * `jsonConfig`, module developed by Stuart, can specify types for fields. should not be used anymore, use `jsonSchema` instead
 * build the docs: `push-to-origin-gh-pages.sh`
 * `dirty`-notifications are there predominantly for the viewer; to know what to re-request when something has been changed
+* request _cancellation_ is implemented by raising an exception, but that doesn't work with foreign threads, so use lazyflow's `threadPool`.
 * lazyFlowClassifiers: two kinds: Vector-wise and pixel-wise
   * vector-wise: more or less no spatial awareness: flat list of vectors
 * `Request`: `threadPool`: can be used independently, guarantees that functions run on the same threads if paused and resumed
 * `RESTFulVolume`: huge volume in multiple h5 files, interfaced as a single volume in ilastik
 * `multiprocessHdf.py`: compressed h5py reading is slow. This utility uses the multiprocessing module to read compressed data. Could get rid off.
-* `roi.py`: `tinyVector`, not related to vigra. Motivation: numpy arrays have a large amount of overhead. Could be simplified, as it implements subset of numpy api. Do timing analysis: construction, vs computation and then maybe get rid off
+* `roi.py`: `tinyVector`, not related to vigra. Motivation: numpy arrays have a large amount of overhead. [Could be simplified](https://github.com/orgs/ilastik/projects/3#card-4302526), as it implements subset of numpy's API. Do timing analysis: construction, vs computation and then maybe get rid off
+* `BigRequestStreamer`: splits up a big request into small ones, either user specifies sub-request shape, or it is automatically estimated
+   * estimate is based on RAM per pixel, number of threads, ..., such that all processors are busy and all requests fit in RAM. [**TODO:** benchmark optimal request sizes](https://github.com/orgs/ilastik/projects/3#card-4335217)
+    * uses RoiRequestBatch to process multiple ROIs at once, can report progress
 
 ## `slot.py`
 
