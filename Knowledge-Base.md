@@ -98,27 +98,31 @@ related project: https://github.com/orgs/ilastik/projects/3
 
 * Slots have multiple levels.
   * Level-zero means just directly connecting "values"
-  * Level-one slots = _multislot_ of level-zero slots. Connections connect contained partners. 
+  * Level-one slots = _multislot_ of level-zero slots. When connecting a level-1 slot to another level-1 slot: it only connects partners (the individual slots inside those level-1 slots) directly. 
   * It is allowed to connect from a single level-zero slot to a (multi) level-one slot, will duplicate data for all contained level-zero slots. Going from level-one slot to level-zero slot is forbidden.
-  * When connecting a level-1 slot to another level-1 slot: it only connects partners (the individual slots inside those level-1 slots) directly
+  * resizing a _multislot_ means adding more lanes, which needs to be propagated, sometimes even backwards. This is currently done by recursive calls. Very naïve, and really slow because calling `setupOutputs` on everything on every connected slot's setup changes is inefficient. To prevent this snowball effect propagating downstream all the time, there is a feature in `graph.py`:
+    * methods of the `Graph` with `@is_setup_fn` decorator mean "graph topology changes". It internally starts to increase some depth counter of changes which will go back to zero when all changes are done. Executes a callback once everything is done, because e.g. Gui only needs to be updated once. Register to this via `call_when_setup_finished`.
+* Slots can have a single input (called `partner`), and can be connected to multiple outputs (called `partners`). ([Should be renamed to upstream and downstream for clarity](https://github.com/orgs/ilastik/projects/3#card-4302616))
 * A `Slot` doesn't have a `parent`, but it belongs to an `Operator` and has a reference to it
   * multi-level slots are "operators" to slots that are contained within them. To still get the surrounding operator use `getRealOperator()`. [**TODO**](https://github.com/orgs/ilastik/projects/3#card-4302774) `_getRealOperator`: should be a more informative name like `getParent`, we need to name the enclosing multi-level slot kind of differently
+* Slots have many signals that one can be notified about
+* `OutputSlot` implements the `execute` method to be able to behave like an `Operator`, which is needed in slot to slot connection cases without an operator in between
 * `ValueRequest`: when using a `requestObject` (request.py) it is assumed that there is some computation involved in getting the values. But for simple values, this whole machinery with greenlets is overkill. So for value (or non-compute) slots the `ValueRequest` mimics a `Request`, but doesn't trigger the machinery
   * there should be multiple types of slots: 1) slots that are like a parameter, and 2) slots that support slicing. Of both kinds, slots can be a simple _value_ or _computed_.
 * in `setupOutputs`: never call another operators `execute` function: it changes `graph` while it is being setup
 * `ObejectclassificationWorkflow`: implemented with the ideas of using `stype` and `rtype`, and made it a lot more complicated
+* a slot has a `MetaDict` for additional configuration, whose key/value entries can be accessed by dot notation (`.attr` instead of `['attr']`). _Is this necessary?_
 
 ## Unsure:
 
 ### Unsorted
 
-* `Operator.setInSlot`: to shove read data (from disk?!). Goes through the connections in the `graph`. Will call `setInslot` for all connected operators
+* `Operator.setInSlot`: to shove in data from the project file at loading. Goes through the connections in the `graph`. Will call `setInSlot` for all connected slots
 * `RoiRequestBatch`: totalVolume: in number of pixels
 * `RequestOperationWrapper`: Should only appear in tracebacks
 * `setDirty`: no change if the value is the same as before
-* `Graph`: gui is most expensive listener for signals from slots. If many changes appear, the gui should only listen to the last signal of a particular kind from a particular origin
-  * `is_setup_fn`: everything that affects the topology of the graph, it keeps a counter
-  * `call_when_setup_finished`: for filtering out the signals from the graph during setup
+* `Graph`: gui is most expensive listener for signals from slots. If many changes appear, the gui should only listen to the last signal of a particular kind from a particular origin, thus uses `call_when_setup_finished`
+* `RequestExecutionWrapper` allows to request values from slots from multiple threads, and should be created from the main thread. **Warning:** can lead to deadlocks when it performs actions during graph setup that request the execution of other operators, so may only retrieve values from parameter slots at that time.
 
 ### `slot.py`
 
