@@ -4,16 +4,28 @@ related project: https://github.com/orgs/ilastik/projects/3
 
 ## Applet
 
-* `DataSelectionApplet` is initialized with `syncWithImageIndex=False`: `DataSelectionApplet` signals the workflow/shell to add/remove lanes. Other applets' slots are resized accordingly
+* `DataSelectionApplet` and `BatchProcessingApplet` are initialized with `syncWithImageIndex=False` which prevents automatic lane creation: `DataSelectionApplet` signals the workflow/shell to add/remove lanes. Other applets' slots are then resized accordingly
 * `BatchProcessingApplet`: has no top-level operator. Encapsulates the logic to drive the other applets
 * Applets can be hidden from the applet bar setting `interactive=False`
 * `AppletGuiInterface`: defines interface for multi-lane guis
   * Use for _normal_ multi-lane guis where image lanes are truly separate.
-* `Applet.getMultiLaneGui`: class to provide all controls (applet gui, centralWidget, layerControls, and menu if applet has one).
-* Mixin inheritance pattern has proven useful to combine guis that might also be used separately. E.g. `EdgeTrainingWithMulticutGui'
-* Synchronization between applets is realized using slots in top-level operators
+* `Applet.getMultiLaneGui`: class to provide all controls (applet gui, centralWidget, layerControls, and menu if applet has one) for each configured lane
+* Mixin inheritance pattern has proven useful to combine guis that might also be used separately. E.g. `EdgeTrainingWithMulticutGui`
+* Synchronization between applets is realized using slots in top-level operators, but an applet can also report progress and fire signals to the shell
 * `TopLevelOperator`: needs to implement three functions from `OpMultiLaneWrapper`
-* `OpMultiLaneWrapper`: adds the concept of lanes
+* `OpMultiLaneWrapper`: adds the concept of lanes around single-lane top level operators of applets.
+* Serialization only happens if a slot is dirty. To serialize data that is not part of a slot, create a fake output slot.
+
+## Shell
+* GUI shell
+    * represents main window and menu bars
+    * provides utilities like SVG operator diagram export and `numpyAllocationTracking` (in debug mode and if our package is installed, it will display our biggest allocations)
+    * listens to the progress signals of applets and shows a progress bar until it is sent a progress of 100%
+    * the viewer is a _stacked_ view containing all the viewers (`centralWidgets`) corresponding to the applets in the workflow (which have been opened before, are constructed lazily), and always brings the current one to the top.
+    * handles the `ImageNameList` that represents multiple lanes when multiple datasets are opened in the GUI, and also provides the dropdown menu to select the current image
+    * holds the `ProjectManager` to interact with `.ilp`-files
+* Headless shell
+    * implements only a barebones shell with `ProjectManager`
 
 ## Workflow
 
@@ -34,13 +46,11 @@ related project: https://github.com/orgs/ilastik/projects/3
 
 ## Unsorted remarks
 
-* `ProjectManager` interacts with `.ilp`-files
 * command-line arguments are consumed in a hierarchical manner: first `ilastik_main.py`, then the respective `workflow` to the `applets`. Each provides unused arguments to the next level.
 * if `freezeCache` is `True`: cached slot will always return something: zeros. The point of freeze cache is to not compute
 * `prepareForNewLane` in pixelClassification includes the following _hack_: as a result of dirty notifications the classifier might get destroyed when a new lane is added; so the classifier state is stored before the graph is modified, and inserted after setup is finished
 * in batch processing _for each file:_ add a lane, do processing and export, remove lane. Essentially it should work with a single lane as well, by just changing the file name, but in practice it somehow didn't work
 * `DataExportApplet.prepare_lane_for_export` is set it directly in code instead of sub-classing (which would also be fine). It was just monkeypatched instead of bothering with the subclass for practical reasons
-* `shell`: `numpyAllocationTracking`: in debug mode, if our package is installed and it will display out biggest allocations
 
 # Lazyflow
 
