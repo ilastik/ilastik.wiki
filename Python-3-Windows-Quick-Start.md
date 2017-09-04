@@ -1,3 +1,7 @@
+## Prerequisites
+
+You need to have either [Miniconda or Anaconda](https://conda.io/docs/user-guide/install/index.html) with Python 3 installed. You'll also need git, which can be installed via `conda install git`.
+
 ## How to create a ilastik environment with conda
 
 1. Download or checkout the file _ilastik_env_package_list_export.txt_ from the repository https://github.com/dstronczek/ilastik_py3win_quick_start
