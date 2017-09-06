@@ -21,6 +21,13 @@ CPLEX_ROOT_DIR=/path/to/your/cplex GUROBI_ROOT_DIR=/path/to/your/gurobi/{{your-o
 **Note:**
 We try to get the packages we depend on from `conda-forge`, but we need to build some ourselves. The ones that we have built can be found in our [`ilastik-forge`](https://anaconda.org/ilastik-forge) conda channel, hence it is provided with the channel option `-c` above.
 
+**WARNING:**
+It looks like currently (6. September 2017), there is a newer package for `libgfortran` in the `defaults` channel than in `conda-forge`, but we need the one from `conda-forge`. If you get an error message saying that you cannot `import numpy` due to a missing `libopenblas`, try the fix taken from [here](https://github.com/conda-forge/numpy-feedstock/issues/47):
+
+```bash
+conda install libgfortran=3.0.0=0 -c conda-forge
+```
+
 ## 2. Clone all ilastik repositories and make them available in the environment
 
 To get ilastik in the development setup, clone `ilastik-meta` and get its submodules. We will refer to the path where you clone `ilastik-meta` as `/your/path/to/ilastik-meta` below.
