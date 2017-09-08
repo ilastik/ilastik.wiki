@@ -102,6 +102,8 @@ related project: https://github.com/orgs/ilastik/projects/3
   >>> %timeit [ TinyVector((random.random(), random.random(), random.random())) for i in range(int(10e5))]
   608 ms ± 3.11 ms per loop (mean ± std. dev. of 7 runs, 1 loop each)
   ```
+  
+  * remainning TODO: computational comparison, and actual usage in the code
 
 * `BigRequestStreamer`: splits up a big request into small ones, either user specifies sub-request shape, or it is automatically estimated
    * estimate is based on RAM per pixel, number of threads, ..., such that all processors are busy and all requests fit in RAM. [**TODO:** benchmark optimal request sizes](https://github.com/orgs/ilastik/projects/3#card-4335217)
