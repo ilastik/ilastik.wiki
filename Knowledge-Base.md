@@ -91,7 +91,7 @@ related project: https://github.com/orgs/ilastik/projects/3
 * `multiprocessHdf.py`: compressed h5py reading is slow. This utility uses the multiprocessing module to read compressed data. Could get rid off.
 * `roi.py`: `tinyVector`, not related to vigra. Motivation: numpy arrays have a large amount of overhead. [Could be simplified](https://github.com/orgs/ilastik/projects/3#card-4302526), as it implements subset of numpy's API. Do timing analysis: construction, vs computation and then maybe get rid off
   * did some analysis of construction times of 3-element `TinyVector` vs 3-element `numpy.array`. `TinyVector` seems to be about 2.5-fold faster:
-```python
+  ```python
 # in ipython:
 >>> import random
 >>> from lazyflow.roi import TinyVector
