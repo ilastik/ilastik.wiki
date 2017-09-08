@@ -92,16 +92,16 @@ related project: https://github.com/orgs/ilastik/projects/3
 * `roi.py`: `tinyVector`, not related to vigra. Motivation: numpy arrays have a large amount of overhead. [Could be simplified](https://github.com/orgs/ilastik/projects/3#card-4302526), as it implements subset of numpy's API. Do timing analysis: construction, vs computation and then maybe get rid off
   * did some analysis of construction times of 3-element `TinyVector` vs 3-element `numpy.array`. `TinyVector` seems to be about 2.5-fold faster:
 
-        ```python
-        # in ipython:
-        >>> import random
-        >>> from lazyflow.roi import TinyVector
-        >>> import numpy
-        >>> %timeit [numpy.array((random.random(), random.random(), random.random())) for i in range(int(10e5))]
-        1.49 s ± 10.3 ms per loop (mean ± std. dev. of 7 runs, 1 loop each)
-        >>> %timeit [ TinyVector((random.random(), random.random(), random.random())) for i in range(int(10e5))]
-        608 ms ± 3.11 ms per loop (mean ± std. dev. of 7 runs, 1 loop each)
-        ```
+```python
+# in ipython:
+>>> import random
+>>> from lazyflow.roi import TinyVector
+>>> import numpy
+>>> %timeit [numpy.array((random.random(), random.random(), random.random())) for i in range(int(10e5))]
+1.49 s ± 10.3 ms per loop (mean ± std. dev. of 7 runs, 1 loop each)
+>>> %timeit [ TinyVector((random.random(), random.random(), random.random())) for i in range(int(10e5))]
+608 ms ± 3.11 ms per loop (mean ± std. dev. of 7 runs, 1 loop each)
+```
 
 * `BigRequestStreamer`: splits up a big request into small ones, either user specifies sub-request shape, or it is automatically estimated
    * estimate is based on RAM per pixel, number of threads, ..., such that all processors are busy and all requests fit in RAM. [**TODO:** benchmark optimal request sizes](https://github.com/orgs/ilastik/projects/3#card-4335217)
