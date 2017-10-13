@@ -2,7 +2,7 @@ Setting up a new development environment for ilastik with conda and python 3 sho
 
 **Requirements:**
 
-* Linux or Mac OS (>= 10.9) , Windows support is coming soon (see [[Python 3 Windows Quick Start]] for the current state)
+* Linux, Mac OS (>= 10.9), and Windows
 * Conda (download the one for your OS [here](https://conda.io/miniconda.html), can be python 2 or 3, but 3 is preferred)
 
 ## 1. Install all of ilastik's dependencies with or without solvers:
@@ -17,6 +17,9 @@ If you have Gurobi and/or CPLEX, use:
 ```bash
 CPLEX_ROOT_DIR=/path/to/your/cplex GUROBI_ROOT_DIR=/path/to/your/gurobi/{{your-os}}64 conda create -n ilastik-py3 ilastik-dependencies python=3.6 numpy=1.12 -c ilastik-forge -c conda-forge
 ```
+
+**Note:** 
+Solvers are not supported on Windows yet
 
 **Note:**
 We try to get the packages we depend on from `conda-forge`, but we need to build some ourselves. The ones that we have built can be found in our [`ilastik-forge`](https://anaconda.org/ilastik-forge) conda channel, hence it is provided with the channel option `-c` above.
@@ -52,7 +55,7 @@ contents
 ## 3. Start ilastik
 
 ```bash
-source activate ilastik-py3
+source activate ilastik-py3 # or "activate ilastik-py3" on windows
 cd /your/path/to/ilastik-meta/ilastik
 python ilastik.py
 ```
