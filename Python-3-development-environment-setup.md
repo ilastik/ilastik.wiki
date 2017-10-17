@@ -63,3 +63,7 @@ python ilastik.py
 # Building packages yourself
 
 Building conda packages from the dependencies that were not present in any repository before, or that we have altered to suit our needs, is automated by the scripts in [https://github.com/ilastik/ilastik-publish-packages](https://github.com/ilastik/ilastik-publish-packages)
+
+# Building a release binary
+
+To build release binaries, follow the instructions and use the scripts in [`ilastik-build-conda`](https://github.com/ilastik/ilastik-build-conda#generating).
