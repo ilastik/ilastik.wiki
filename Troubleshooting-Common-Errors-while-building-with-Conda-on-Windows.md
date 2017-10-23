@@ -35,7 +35,7 @@ First locate the dll in the temporary build directory (conda/conda-bld/PACKAGE_1
 Next you have to verify that Visual Studio's Linker includes the dll. Open the project file that was created by CMake (usually in the /work/build subdirectory) using Visual Studio. Navigate to the Property Manager-Sheet (usually on the right side, next to the Solution Explorer) and look at the properties of the project that fails to build (rebuild, if you're not sure, but remember to change the build type to `Release`).
 Under Linker -> Input -> Additional Dependencies , there is a list of dll files. Check if the library that could not be opened is also included.
 
-If the library is missing, you need to add or modify the `target_link_libraries` command in the CMakeLists.txt files (see also [Creating Patches]()).
+If the library is missing, you need to add or modify the `target_link_libraries` command in the CMakeLists.txt files (see also [Creating Patches](https://github.com/ilastik/ilastik/wiki/Creating-patches-for-Conda-recipes)).
 To check whether your modification to the CMakeLists.txt worked, you can run the ZERO_NO_CHECK project which calls CMake and updates the Visual Studio project.
 
 If the library is included but cannot be found, it means that Visual Studio is searching for it in the wrong places. You need to modify the PATH variable to include the path to the library. This is best done in the `bld.bat` using `set PATH=%PATH%;%LIBRARY_PREFIX%\bin` or similar. You can test whether changing the variable works either by setting it temporarily (e.g. via User Macros in Visual Studio; remember to remove it again), or by running the bld.bat again in the /work/ subdirectory after calling `activate ..\_h_env\`.
