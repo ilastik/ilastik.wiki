@@ -23,13 +23,13 @@ You can also use `conda update --all` to update your current installation of con
 
 Download and install the respective version of [Microsoft Visual Studio](https://www.visualstudio.com/vs/older-downloads/).
 You might need to sign up for a free Microsoft account in order to access the download.
-The Visual Studio is needed for compiling code as well as [troubleshooting bugs or errors in code and recipe]().
+The Visual Studio is needed for compiling code as well as [troubleshooting bugs or errors in code and recipe](https://github.com/ilastik/ilastik/wiki/Troubleshooting-Common-Errors-while-building-with-Conda-on-Windows).
 At the time of writing, we use the version VC14, which corresponds to Visual Studio 2015.
 Again, the installation should be straight forward.
 
 ## 4. Download the recipe, you want to build
 
-Using either git (`conda install git` if not already installed on your system) or similar download the recipe you want to build. If you want to create your own recipe or modify an existing one, see the entry [here]().
+Using either git (`conda install git` if not already installed on your system) or similar download the recipe you want to build. If you want to create your own recipe or modify an existing one, see the entry [here](https://github.com/ilastik/ilastik/wiki/Creating-Conda-recipes-on-Windows).
 
 The recipe is usually a folder containing the following files:
 
@@ -58,7 +58,7 @@ Conda-build takes the following steps when building a package:
 1. A new, temporary folder is created in c:\conda\conda-bld (depending, of course, on where you installed conda). It is named after the package you're trying to build as well as a 13 digit number to avoid duplicate folders when a second build process is started.
 2. Inside this folder, a temporary environment *_h_env* is created. Into this environment all the packages required for building are installed, as specified in the *meta.yaml* file.
 3. The code is downloaded into the subfolder *work*, usually from a git repository, again, as specified in *meta.yaml*. The build files *bld.bat* and *build.sh* are also copied into the folder.
-4. (optionally) If one or multiple patch files are specified in the recipe, they will now be applied to the code, more on patches can be found [here]().
+4. (optionally) If one or multiple patch files are specified in the recipe, they will now be applied to the code, more on patches can be found [here](https://github.com/ilastik/ilastik/wiki/Creating-patches-for-Conda-recipes).
 5. The test environment is activated and several environmental variables are set (e.g. *LIBRARY_PREFIX*, *CONDA_PY*, etc.).
 6. The *bld.bat* (or *build.sh* on Linux/Mac) is executed inside *work*.
 7. (optionally) Another environment is created, called *_t_env*, in which the tests are performed.
@@ -67,13 +67,13 @@ Conda-build takes the following steps when building a package:
 10. (optionally) If the *anaconda_upload* property is set to yes, the created archive will automatically uploaded to your Anaconda channel.
 
 For some reason conda-build sometimes inserts a whole new building process between steps 7 and 8, using the conda-recipe from the downloaded source code. If that build fails, the original build is also terminated. Disabling testing can sometimes prevent that from happening, but not always.
-If the problem persists, changes made to the original recipe in order for it to build correctly, must also be applied to the original recipe file using a [patch]().
+If the problem persists, changes made to the original recipe in order for it to build correctly, must also be applied to the original recipe file using a [patch](https://github.com/ilastik/ilastik/wiki/Creating-patches-for-Conda-recipes).
 There is no other workaround known at the time of writing.
 
 ## 6. Result
 
 If the build was successful, conda-build will exit with no error (return value 0) and will offer a command to upload the binaries to your Anaconda channel, unless the property *anaconda_upload* is set to yes, in which case it will happen automatically.
 
-Errors in the build or during testing will terminate the process with return value 1. You can also specifiy conditions in the *bld.bat* or in test files to provoke these interruptions. This can be useful for [troubleshooting bugs]().
+Errors in the build or during testing will terminate the process with return value 1. You can also specifiy conditions in the *bld.bat* or in test files to provoke these interruptions. This can be useful for [troubleshooting bugs](https://github.com/ilastik/ilastik/wiki/Troubleshooting-Common-Errors-while-building-with-Conda-on-Windows).
 
 The temporary work directory is only deleted, if no error was thrown, i.e., if there were errors, you can look at the project files and the code that was generated directly, without having to manually generate them in a similar setup.
