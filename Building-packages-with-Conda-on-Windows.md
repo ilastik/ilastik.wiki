@@ -59,7 +59,7 @@ Conda-build takes the following steps when building a package:
 2. Inside this folder, a temporary environment *_h_env* is created. Into this environment all the packages required for building are installed, as specified in the *meta.yaml* file.
 3. The code is downloaded into the subfolder *work*, usually from a git repository, again, as specified in *meta.yaml*. The build files *bld.bat* and *build.sh* are also copied into the folder.
 4. (optionally) If one or multiple patch files are specified in the recipe, they will now be applied to the code, more on patches can be found [here](https://github.com/ilastik/ilastik/wiki/Creating-patches-for-Conda-recipes).
-5. The test environment is activated and several environmental variables are set (e.g. *LIBRARY_PREFIX*, *CONDA_PY*, etc.).
+5. The temporary build environment is activated and several environmental variables are set (e.g. *LIBRARY_PREFIX*, *CONDA_PY*, etc.).
 6. The *bld.bat* (or *build.sh* on Linux/Mac) is executed inside *work*.
 7. (optionally) Another environment is created, called *_t_env*, in which the tests are performed.
 8. If no errors occured during the build or test process, an archive is generated containing the final binaries and the recipe and it is placed into c:\conda\conda-bld\win-64 (or a different folder depending on your OS and installation path).
