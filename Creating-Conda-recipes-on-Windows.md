@@ -61,6 +61,7 @@ about:
   home: http://some.website.org
   license: XXX
   summary: A short description of the package
+```
 
 Most sections are self-explanatory, they are explained in more detail [here](https://conda.io/docs/user-guide/tasks/build-packages/define-metadata.html).
 Using `# [win]` at the end of a line means that it will only be used if the recipe is built or installed on windows. Multiple variables exist that can be used to configure the recipe differently for different systems, a full list can be found [here](https://conda.io/docs/user-guide/tasks/build-packages/define-metadata.html#preprocessing-selectors).
