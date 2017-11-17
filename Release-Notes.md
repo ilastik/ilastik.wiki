@@ -1,0 +1,25 @@
+# ilastik 1.3.0b1 - BETA (17. November 2017)
+
+* in the transition from 1.2.2 to 1.3 we have updated all our dependencies, switched from Python 2 to 3, updated from Qt4 to Qt5 etc
+* **the switch from Python 2 to 3 can break compatibility with old project files due to a change in string/byte handling**
+* dependencies are now built as conda packages using the same code and setup on all 3 operating systems
+* _Tracking_ finally uses the same backend on Windows so that it is **available without solvers on all platforms**
+* _Tracking_ now provides many export formats on all platforms, e.g. CSV, Fiji's MaMuT, Cell Tracking Challenge formt, ...
+* _Edge-based segmentation_ workflow available without solvers on all platforms
+* _Edge-based segmentation_ and _tracking_ workflows obtain additional functionality if CPLEX 12.7.1 **or Gurobi 7.5.1** are installed
+* 3D display of the slicing planes and the meshes in the _Carving_ workflow now based on pyqtgraph instead of VTK (removes a big dependency)
+* 3D convex hull features available for objects in the _Object classification_ and _tracking_ workflows
+* Uncertainty layer for _Object classification_ that helps to locate and annotate objects where the classifier needs guidance.
+* Many more small fixes and enhancements
+  - fixed WYSIWYG export (the camera icon)
+  - integration testing on Windows (AppVeyor) and linux (CircleCI)
+  - more tests
+  - many Python3 and Qt5 related fixes
+  - slot declarations are cleaned up
+  - lots of legacy code removed
+  
+
+
+### Known issues:
+* 3D view requires some graphics driver to be installed (should only affect Windows)
+* 3D view is too small on Macbook Pros with Retina display, related to https://github.com/pyqtgraph/pyqtgraph/issues/497
