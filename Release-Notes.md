@@ -1,6 +1,6 @@
 # ilastik 1.3.0b2 - BETA (20. November 2017) - Linux only
 
-* fix problem in the linux binary that made keyboard input impossible due to some missing `QT_XKB` configuration
+* fix problem in the linux binary that made keyboard input impossible due to some missing `QT_XKB` configuration (fixed by setting it in `run_ilastik.sh` and rebuilding the `ilastik-launch` package.
 
 # ilastik 1.3.0b1 - BETA (17. November 2017)
 
