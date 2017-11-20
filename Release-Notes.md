@@ -1,3 +1,7 @@
+# ilastik 1.3.0b2 - BETA (20. November 2017) - Linux only
+
+* fix problem in the linux binary that made keyboard input impossible due to some missing `QT_XKB` configuration
+
 # ilastik 1.3.0b1 - BETA (17. November 2017)
 
 * in the transition from 1.2.2 to 1.3 we have updated all our dependencies, switched from Python 2 to 3, updated from Qt4 to Qt5 etc
