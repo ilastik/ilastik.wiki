@@ -1,7 +1,7 @@
 # ilastik 1.3.0b3 - BETA (24. November 2017)
 
 * fixed carving import
-* fixed some `byte <-> string <-> unicode` conversion problems
+* fixed some `byte <-> string <-> unicode` conversion problems which affected loading of previously saved Multicut workflows.
 
 # ilastik 1.2.2post2 (24. November 2017)
 
