@@ -1,3 +1,8 @@
+# ilastik 1.2.2post2 (24. November 2017)
+
+* fixed carving import
+* forward compatibility - import projects saved in 1.3.x
+
 # ilastik 1.3.0b2 - BETA (20. November 2017) - Linux only
 
 * fix problem in the linux binary that made keyboard input impossible due to some missing `QT_XKB` configuration (fixed by setting it in `run_ilastik.sh` and rebuilding the `ilastik-launch` package)
