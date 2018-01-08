@@ -1,3 +1,8 @@
+# ilastik 1.3.0b4 - BETA (22. December 2017)
+
+* fixed loading and saving of data and projects for files with non-Latin characters
+* for the Multicut workflow on Windows, fixed the lookup of commercial solvers
+
 # ilastik 1.3.0b3 - BETA (24. November 2017)
 
 * fixed carving import
