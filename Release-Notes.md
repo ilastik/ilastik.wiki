@@ -2,6 +2,7 @@
 
 * fixed loading and saving of data and projects for files with non-Latin characters
 * for the Multicut workflow on Windows, fixed the lookup of commercial solvers
+* updated dependencies (vigra, yapsy, nifty, multi-hypotheses-tracking)
 
 # ilastik 1.3.0b3 - BETA (24. November 2017)
 
