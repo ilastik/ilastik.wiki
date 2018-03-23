@@ -5,8 +5,6 @@
 * various fixes
 * Linux: dependencies now built with gcc5;
 
-Caveat: Note that this particular release (the distribution binary available through www.ilastik.org) is not compatible with older linux systems. With ubuntu you need to have at least 16.04
-
 _Note to ilastik developers on linux: We strongly advise to create a new conda environment now_
 
 # ilastik 1.3.0 (26. January 2018)
