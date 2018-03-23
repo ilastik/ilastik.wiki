@@ -1,4 +1,4 @@
-# ilastik 1.3.1b1 (22. January 2018)
+# ilastik 1.3.1b1 (22. March 2018)
 
 * Carving improvements
   * block-wise preprocessing
