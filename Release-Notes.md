@@ -1,3 +1,9 @@
+# ilastik 1.3.2b3 (20. September 2018)
+
+* New color way!
+* Training data no longer required for headless processing
+* Various improvements and fixes to the object classification workflow
+
 # ilastik 1.3.1b1 (22. March 2018)
 
 * Carving improvements
