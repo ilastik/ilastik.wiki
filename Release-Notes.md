@@ -3,6 +3,7 @@
 * New color way!
 * Training data no longer required for headless processing
 * Various improvements and fixes to the object classification workflow
+* fixed counting index error
 
 # ilastik 1.3.1b1 (22. March 2018)
 
