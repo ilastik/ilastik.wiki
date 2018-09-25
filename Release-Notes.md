@@ -1,6 +1,9 @@
 # ilastik 1.3.2b3 (20. September 2018)
 
 * New color way!
+* Overall simplification of the image feature computation
+* Custom selectable sigmas for image features
+* (Given 3D data) Image features can be selectively computed in 2D or 3D
 * Training data no longer required for headless processing
 * Various improvements and fixes to the object classification workflow
 * fixed counting index error
