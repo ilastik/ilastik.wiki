@@ -1,3 +1,20 @@
+# ilastik 1.3.2post1 (7. March 2019)
+
+* fixed a regression in tracking export
+
+# ilastik 1.3.2 (7. February 2019)
+
+## Summary of addition since 1.3.0
+* New color way!
+* Image features: sigmas can be specified, 2D/3D filter selection
+* Training data no longer required for headless processing
+* Carving improvements: block-wise preprocessing, various improvements, fixes
+* Window-leveling available in most workflows
+* Various improvements and fixes to the object classification workflow
+* Two labels always added in Pixel and Object Classification
+* Fixed Fiji-MaMuT export plugin
+* Will even work on Halloween ;-)
+
 # ilastik 1.3.2b3 (20. September 2018)
 
 * New color way!
