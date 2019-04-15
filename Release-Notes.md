@@ -1,3 +1,13 @@
+# ilastik 1.3.3b1 (13. April 2019)
+
+New features:
+* Support for `n5` volumes (https://github.com/saalfeldlab/n5)
+* Support for masks in Pixel Classification (an additional dataset can be supplied that disables computation of probabilities wherever it is `0` -> speeds up computation in cases with a lot of background
+* Atlas Mask overlays for Object classification (an additional dataset can be supplied. Pixel values of this additional mask are included in result tables but not used in classification.)
+* autocontext now takes arbitrary data types (was previously limited to `uint8`), but mind the memory footprint! We still recommend to use `uint8`.
+
++ Lots of internal fixes and an updated dependency stack
+
 # ilastik 1.3.2post1 (7. March 2019)
 
 * fixed a regression in tracking export
