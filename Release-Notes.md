@@ -8,6 +8,12 @@ New features:
 
 + Lots of internal fixes and an updated dependency stack
 
+#### Downloads:
+
+* [windows 1.3.3b1](http://files.ilastik.org/ilastik-1.3.3b1-win64.exe)
+* [linux 1.3.3b1](http://files.ilastik.org/ilastik-1.3.3b1-Linux.tar.bz2)
+* [MacOs 1.3.3b1](http://files.ilastik.org/ilastik-1.3.3b1-OSX.tar.bz2)
+
 # ilastik 1.3.2post1 (7. March 2019)
 
 * fixed a regression in tracking export
