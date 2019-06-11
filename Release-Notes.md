@@ -1,4 +1,4 @@
-# ilastik 1.3.3b1 (6. June 2019)
+# ilastik 1.3.3b2 (6. June 2019)
 
 New features:
 * applet bar improvement, redesign
