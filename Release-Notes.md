@@ -1,3 +1,15 @@
+# ilastik 1.3.3b1 (6. June 2019)
+
+New features:
+* applet bar improvement, redesign
+* carving improvements
+
+#### Downloads:
+
+* [windows 1.3.3b2](http://files.ilastik.org/ilastik-1.3.3b2-win64.exe)
+* [linux 1.3.3b2](http://files.ilastik.org/ilastik-1.3.3b2-Linux.tar.bz2)
+* [MacOs 1.3.3b2](http://files.ilastik.org/ilastik-1.3.3b2-OSX.tar.bz2)
+
 # ilastik 1.3.3b1 (13. April 2019)
 
 New features:
