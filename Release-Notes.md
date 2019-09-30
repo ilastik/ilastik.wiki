@@ -1,3 +1,12 @@
+# ilastik 1.3.3rc2 (30. September 2019)
+
+* rework of data selection
+* counting fixes (saving boxes, import/export of boxes, interaction improvements)
+* drag-n-drop in batch processing
+* more efficient memory utilization in carving
+* a lot of internal backend cleanups/improvements
+* a lot of internal GUI cleanups/improvements
+
 # ilastik 1.3.3b2 (6. June 2019)
 
 New features:
