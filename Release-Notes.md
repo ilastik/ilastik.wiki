@@ -1,3 +1,34 @@
+# ilastik 1.3.3post2 (13. December 2019)
+
+* fixed compatibility issue in the PC+OC workflow
+* Object Classification: make available object identities for export.
+
+### Downloads
+
+* [windows 1.3.3post2](https://files.ilastik.org/ilastik-1.3.3post2-win64.exe)
+* [linux 1.3.3post2](https://files.ilastik.org/ilastik-1.3.3post2-Linux.tar.bz2)
+* [MacOs 1.3.3post2](https://files.ilastik.org/ilastik-1.3.3post2-OSX.tar.bz2)
+
+# ilastik 1.3.3post1 (26. October 2019)
+* fixed some compatibility issues
+* better default directory (placeholders) for saving of object table
+* fixed data selection drag-n-drop
+
+### Downloads
+
+* [windows 1.3.3post1](https://files.ilastik.org/ilastik-1.3.3post1-win64.exe)
+* [linux 1.3.3post1](https://files.ilastik.org/ilastik-1.3.3post1-Linux.tar.bz2)
+* [MacOs 1.3.3post1](https://files.ilastik.org/ilastik-1.3.3post1-OSX.tar.bz2)
+
+# ilastik 1.3.3 (7. October 2019)
+
+### Downloads
+
+* [windows 1.3.3](https://files.ilastik.org/ilastik-1.3.3-win64.exe)
+* [linux 1.3.3](https://files.ilastik.org/ilastik-1.3.3-Linux.tar.bz2)
+* [MacOs 1.3.3](https://files.ilastik.org/ilastik-1.3.3-OSX.tar.bz2)
+
+
 # ilastik 1.3.3rc2 (30. September 2019)
 
 * rework of data selection
@@ -15,9 +46,9 @@ New features:
 
 #### Downloads:
 
-* [windows 1.3.3b2](http://files.ilastik.org/ilastik-1.3.3b2-win64.exe)
-* [linux 1.3.3b2](http://files.ilastik.org/ilastik-1.3.3b2-Linux.tar.bz2)
-* [MacOs 1.3.3b2](http://files.ilastik.org/ilastik-1.3.3b2-OSX.tar.bz2)
+* [windows 1.3.3b2](https://files.ilastik.org/ilastik-1.3.3b2-win64.exe)
+* [linux 1.3.3b2](https://files.ilastik.org/ilastik-1.3.3b2-Linux.tar.bz2)
+* [MacOs 1.3.3b2](https://files.ilastik.org/ilastik-1.3.3b2-OSX.tar.bz2)
 
 # ilastik 1.3.3b1 (13. April 2019)
 
@@ -31,9 +62,9 @@ New features:
 
 #### Downloads:
 
-* [windows 1.3.3b1](http://files.ilastik.org/ilastik-1.3.3b1-win64.exe)
-* [linux 1.3.3b1](http://files.ilastik.org/ilastik-1.3.3b1-Linux.tar.bz2)
-* [MacOs 1.3.3b1](http://files.ilastik.org/ilastik-1.3.3b1-OSX.tar.bz2)
+* [windows 1.3.3b1](https://files.ilastik.org/ilastik-1.3.3b1-win64.exe)
+* [linux 1.3.3b1](https://files.ilastik.org/ilastik-1.3.3b1-Linux.tar.bz2)
+* [MacOs 1.3.3b1](https://files.ilastik.org/ilastik-1.3.3b1-OSX.tar.bz2)
 
 # ilastik 1.3.2post1 (7. March 2019)
 
