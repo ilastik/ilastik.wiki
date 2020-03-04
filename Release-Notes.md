@@ -1,6 +1,6 @@
 # ilastik 1.4.0b1 (2. March 2020)
 
-* added the Neural Network Classification workflow :rocket: :rocket: :rocket:
+* added the Neural Network Classification workflow :rocket: :rocket: :rocket:. Se also the [tiktorch repository](https://github.com/ilastik/tiktorch)
 * improved multicut preprocessing
 * dependency upgrades
 
