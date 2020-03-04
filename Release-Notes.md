@@ -1,3 +1,9 @@
+# ilastik 1.4.0b1 (2. March 2020)
+
+* added the Neural Network Classification workflow :rocket: :rocket: :rocket:
+* improved multicut preprocessing
+* dependency upgrades
+
 # ilastik 1.3.3post2 (13. December 2019)
 
 * fixed compatibility issue in the PC+OC workflow
