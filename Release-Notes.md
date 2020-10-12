@@ -1,3 +1,25 @@
+# ilastik 1.4.0b8 (12. October 2020)
+
+* preferences now saved as json
+* changed default path for logs:
+  * win: `C:\Users\<USERNAME>\AppData\Local\ilastik\Logs`
+  * osx: `/Users/<USERNAME>/Library/Logs/ilastik`
+  * linux: `/home/<USERNAME>/.cache/ilastik`
+* changed default path for preferences file:
+  * win: `C:\Users\<USERNAME>\AppData\Local\ilastik`
+  * osx: `/Users/<USERNAME>/Library/Caches/ilastik`
+  * linux: `/home/<USERNAME>/.config/ilastik`
+* Updated Neural Network Workflow
+* Added viewer caches
+* Added Undo/Redo for brush strokes (`ctrl+z`, `ctrl+y`)
+* fixed range adjust for layers
+* fixes to data selection
+* updated dependencies:
+  * `Qt 5.6 -> 5.12`
+  * `boost 1.70 -> 1.72`
+  * sourcing `vigra` and `lemon` from conda-forge
+
+
 # ilastik 1.4.0b1 (2. March 2020)
 
 * added the Neural Network Classification workflow :rocket: :rocket: :rocket:. Se also the [tiktorch repository](https://github.com/ilastik/tiktorch)
