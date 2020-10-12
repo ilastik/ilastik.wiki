@@ -1,5 +1,9 @@
 # ilastik 1.4.0b8 (12. October 2020)
 
+* __note__: it is currently recommended to delete your old `.ilastik_preferences` file located in
+  * win: `C:\Users\<USERNAME>\`
+  * osx: `/Users/<USERNAME>/`
+  * linux: `/home/<USERNAME>/`
 * preferences now saved as json
 * changed default path for logs:
   * win: `C:\Users\<USERNAME>\AppData\Local\ilastik\Logs`
