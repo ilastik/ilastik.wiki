@@ -1,4 +1,4 @@
-# ilastik 1.4.0b8 (12. October 2020)
+# ilastik 1.4.0b8 (12. October 2020) non-public release
 
 * __note__: it is currently recommended to delete your old `.ilastik_preferences` file located in
   * win: `C:\Users\<USERNAME>\`
