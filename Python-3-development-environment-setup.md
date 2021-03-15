@@ -1,3 +1,6 @@
+*note: this guide is outdated. Please follow the [contributing guidelines](https://github.com/ilastik/ilastik/blob/master/CONTRIBUTING.md) in the main repo in order to get a dev environment going.*
+
+
 Setting up a new development environment for ilastik with conda and python 3 should be simple, just follow the steps below. If you need to build the packages yourself, see the **building** section at the bottom of this page.
 
 **Requirements:**
